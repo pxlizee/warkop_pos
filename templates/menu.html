@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manajemen Menu POS</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .nav { background-color: #333; padding: 10px; color: white; margin-bottom: 20px; }
+        .nav a { color: white; text-decoration: none; margin-right: 15px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        table, th, td { border: 1px solid #ccc; }
+        th, td { padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .form-container { background: #f9f9f9; padding: 15px; border: 1px solid #ddd; margin-bottom: 20px; }
+        input, select, button { padding: 8px; margin: 5px 0; }
+        .btn-delete { color: white; background-color: #dc3545; padding: 5px 10px; text-decoration: none; border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/dashboard">⬅ Kembali ke Dashboard</a>
+    <span style="float: right;">Login sebagai: Admin</span>
+</div>
+
+<h2>Manajemen Menu Warkop</h2>
+
+<div class="form-container">
+    <h3>Tambah Menu Baru</h3>
+    <form method="POST" action="/menu">
+        <input type="text" name="nama_menu" placeholder="Nama Menu" required>
+        <select name="kategori" required>
+            <option value="Minuman">Minuman</option>
+            <option value="Makanan">Makanan</option>
+            <option value="Cemilan">Cemilan</option>
+        </select>
+        <input type="number" name="harga" placeholder="Harga (Rp)" required>
+        <input type="number" name="stok" placeholder="Jumlah Stok" required>
+        <button type="submit" style="background-color: #28a745; color: white; border: none; cursor: pointer;">Simpan Menu</button>
+    </form>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nama Menu</th>
+            <th>Kategori</th>
+            <th>Harga</th>
+            <th>Stok</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for m in menus %}
+        <tr>
+            <td>{{ m.id }}</td>
+            <td>{{ m.nama_menu }}</td>
+            <td>{{ m.kategori }}</td>
+            <td>Rp {{ m.harga }}</td>
+            <td>{{ m.stok }}</td>
+            <td>
+                <a href="/menu/hapus/{{ m.id }}" class="btn-delete" onclick="return confirm('Yakin ingin menghapus menu ini?')">Hapus</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard POS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="nav">
+    <div>
+        <h3 style="margin: 0;">☕ Warkop POS</h3>
+    </div>
+    <div>
+        Halo, <strong>{{ username }}</strong> ({{ role }}) 
+        <a href="/logout" class="btn-logout" style="margin-left: 15px;">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2 style="color: var(--biru-utama); margin-top: 0;">Dashboard Utama</h2>
+        
+        {% if role == 'admin' %}
+            <p>Selamat datang di panel admin. Anda memiliki akses penuh ke sistem.</p>
+            <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="/transaksi" class="btn btn-biru">🛒 Buka Kasir</a>
+                <a href="/menu" class="btn btn-kuning">📦 Kelola Menu</a>
+                <a href="/laporan" class="btn btn-biru" style="background-color: #5D8AA8;">📈 Laporan Penjualan</a>
+                <a href="/backup" class="btn btn-kuning" style="background-color: #f6e58d;">💾 Backup DB</a>
+            </div>
+        {% else %}
+            <p>Selamat datang, Kasir. Silakan mulai sesi transaksi Anda.</p>
+            <div style="margin-top: 25px;">
+                <a href="/transaksi" class="btn btn-biru" style="font-size: 18px; padding: 15px 30px;">🛒 Mulai Transaksi Kasir</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>

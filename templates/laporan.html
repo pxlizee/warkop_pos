@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Penjualan</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .nav { background-color: #333; padding: 10px; color: white; margin-bottom: 20px; }
+        .nav a { color: white; text-decoration: none; }
+        .chart-container { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
+        .chart-box { border: 1px solid #ccc; padding: 15px; width: 45%; background: #f9f9f9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        table, th, td { border: 1px solid #ccc; }
+        th, td { padding: 8px; text-align: left; }
+        th { background-color: #eee; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/dashboard">⬅ Kembali ke Dashboard</a>
+</div>
+
+<h2>Laporan Penjualan Warkop</h2>
+
+<div style="background-color: #d4edda; color: #155724; padding: 15px; border-radius: 5px; margin-bottom: 25px; border: 1px solid #c3e6cb;">
+    <h3 style="margin-top: 0; margin-bottom: 10px;">💡 Insight Cerdas</h3>
+    <p style="margin: 0; font-size: 16px; line-height: 1.5;">{{ kesimpulan }}</p>
+</div>
+
+<div class="chart-container">
+
+<div class="chart-container">
+    <div class="chart-box">
+        <h3>Grafik Pendapatan Harian</h3>
+        <canvas id="grafikHarian"></canvas>
+    </div>
+
+    <div class="chart-box" style="width: 35%;">
+        <h3>Top 5 Menu Paling Laris</h3>
+        <canvas id="grafikLaris"></canvas>
+    </div>
+</div>
+
+<h3>Tabel Rincian Menu Laris</h3>
+<table>
+    <thead>
+        <tr>
+            <th>Peringkat</th>
+            <th>Nama Menu</th>
+            <th>Total Porsi Terjual</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in laris_db %}
+        <tr>
+            <td>#{{ loop.index }}</td>
+            <td>{{ item.nama_menu }}</td>
+            <td>{{ item.total_terjual }} porsi</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<script>
+    // --- 1. Render Grafik Pendapatan Harian (Bar Chart) ---
+    // Mengambil data dari variabel Python via Jinja2
+    const labelHarian = JSON.parse('{{ label_harian | tojson | safe }}');
+    const dataHarian = JSON.parse('{{ data_harian | tojson | safe }}');
+
+    const ctxHarian = document.getElementById('grafikHarian').getContext('2d');
+    new Chart(ctxHarian, {
+        type: 'bar', // Jenis grafik batang
+        data: {
+            labels: labelHarian,
+            datasets: [{
+                label: 'Pendapatan (Rp)',
+                data: dataHarian,
+                backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                borderColor: 'rgba(54, 162, 235, 1)',
+                borderWidth: 1
+            }]
+        },
+        options: { scales: { y: { beginAtZero: true } } }
+    });
+
+    // --- 2. Render Grafik Menu Laris (Pie Chart) ---
+    const labelLaris = JSON.parse('{{ label_laris | tojson | safe }}');
+    const dataLaris = JSON.parse('{{ data_laris | tojson | safe }}');
+
+    const ctxLaris = document.getElementById('grafikLaris').getContext('2d');
+    new Chart(ctxLaris, {
+        type: 'pie', // Jenis grafik lingkaran
+        data: {
+            labels: labelLaris,
+            datasets: [{
+                label: 'Terjual',
+                data: dataLaris,
+                backgroundColor: [
+                    '#ff6384', '#36a2eb', '#ffce56', '#4bc0c0', '#9966ff'
+                ]
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>

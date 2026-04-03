@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Kasir</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .nav { background-color: #333; padding: 10px; color: white; margin-bottom: 20px; }
+        .nav a { color: white; text-decoration: none; }
+        .container { display: flex; gap: 20px; }
+        .menu-list, .cart-section { border: 1px solid #ccc; padding: 15px; width: 50%; }
+        .menu-item { display: flex; justify-content: space-between; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed #eee; }
+        button { cursor: pointer; padding: 5px 10px; background-color: #007bff; color: white; border: none; border-radius: 3px; }
+        .btn-pay { background-color: #28a745; width: 100%; padding: 10px; font-size: 16px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="nav">
+    <a href="/dashboard">⬅ Kembali ke Dashboard</a>
+</div>
+
+<h2>Sistem Kasir Warkop</h2>
+
+<div class="container">
+    <div class="menu-list">
+        <h3>Daftar Menu (Stok Tersedia)</h3>
+        {% for m in menus %}
+        <div class="menu-item">
+            <div>
+                <strong>{{ m.nama_menu }}</strong> <br>
+                Rp <span class="harga-menu">{{ m.harga }}</span> (Stok: {{ m.stok }})
+            </div>
+            <div>
+                <input type="number" id="qty-{{ m.id }}" value="1" min="1" max="{{ m.stok }}" style="width: 50px;">
+                <button onclick="tambahKeKeranjang('{{ m.id }}', '{{ m.nama_menu }}', parseInt('{{ m.harga }}'))">Tambah</button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="cart-section">
+        <h3>Keranjang Pesanan</h3>
+        <ul id="daftar-keranjang">
+            </ul>
+        <hr>
+        <h3>Total: Rp <span id="total-harga">0</span></h3>
+        
+        <label>Uang Bayar (Rp):</label><br>
+        <input type="number" id="uang-bayar" style="width: 100%; padding: 8px; margin-bottom: 10px;">
+        
+        <button class="btn-pay" onclick="prosesPembayaran()">Bayar & Simpan</button>
+    </div>
+</div>
+
+<script>
+    let keranjang = [];
+    let totalHarga = 0;
+
+    function tambahKeKeranjang(id, nama, harga) {
+        let qty = parseInt(document.getElementById('qty-' + id).value);
+        let subtotal = harga * qty;
+
+        // Cek apakah item sudah ada di keranjang
+        let itemIndex = keranjang.findIndex(item => item.id === id);
+        if (itemIndex > -1) {
+            keranjang[itemIndex].jumlah += qty;
+            keranjang[itemIndex].subtotal += subtotal;
+        } else {
+            keranjang.push({ id: id, nama: nama, harga: harga, jumlah: qty, subtotal: subtotal });
+        }
+        
+        renderKeranjang();
+    }
+
+    function renderKeranjang() {
+        let ul = document.getElementById('daftar-keranjang');
+        ul.innerHTML = '';
+        totalHarga = 0;
+
+        keranjang.forEach((item, index) => {
+            totalHarga += item.subtotal;
+            ul.innerHTML += `<li>${item.nama} - ${item.jumlah}x = Rp ${item.subtotal} 
+                             <button onclick="hapusItem(${index})" style="background: red; padding: 2px 5px; font-size:12px;">X</button></li>`;
+        });
+
+        document.getElementById('total-harga').innerText = totalHarga;
+    }
+
+    function hapusItem(index) {
+        keranjang.splice(index, 1);
+        renderKeranjang();
+    }
+
+    function prosesPembayaran() {
+        if (keranjang.length === 0) {
+            alert("Keranjang masih kosong!");
+            return;
+        }
+
+        let bayar = parseInt(document.getElementById('uang-bayar').value);
+        if (!bayar || bayar < totalHarga) {
+            alert("Uang bayar tidak valid atau kurang!");
+            return;
+        }
+
+        // Kirim data ke backend Flask pakai fetch API
+        let dataTransaksi = {
+            keranjang: keranjang,
+            total_harga: totalHarga,
+            bayar: bayar
+        };
+
+        fetch('/proses_transaksi', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dataTransaksi)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'sukses') {
+                alert(`Transaksi Berhasil!\nKembalian: Rp ${data.kembalian}`);
+                
+                // BARIS INI YANG DITAMBAHKAN: Buka struk di tab baru
+                window.open('/struk/' + data.transaksi_id, '_blank');
+                
+                // Kosongkan form dan refresh halaman
+                window.location.reload(); 
+            } else {
+                alert("Gagal: " + data.pesan);
+            }
+        })
+        .catch(error => console.error('Error:', error));
+    }
+</script>
+
+</body>
+</html>

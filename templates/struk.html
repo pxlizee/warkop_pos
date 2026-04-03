@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Struk Transaksi #{{ transaksi.id }}</title>
+    <style>
+        /* Pengaturan khusus untuk printer thermal */
+        body {
+            font-family: 'Courier New', Courier, monospace; 
+            font-size: 12px;
+            width: 58mm; /* Lebar standar kertas thermal mini */
+            margin: 0 auto;
+            padding: 5px;
+            color: black;
+        }
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        hr { border-top: 1px dashed black; border-bottom: none; }
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 2px 0; }
+        
+        /* CSS ini untuk menyembunyikan tombol saat kertas diprint */
+        @media print {
+            .no-print { display: none; }
+        }
+    </style>
+</head>
+<body onload="window.print()">
+
+<div class="text-center">
+    <h3 style="margin-bottom: 0;">WARKOP POS</h3>
+    <p style="margin-top: 5px; font-size: 10px;">Sistem Web Offline Lokal</p>
+    <hr>
+</div>
+
+<p>
+    No. Trx : {{ transaksi.id }}<br>
+    Tanggal : {{ transaksi.tanggal }}<br>
+    Kasir   : {{ kasir.username }}
+</p>
+
+<hr>
+
+<table>
+    {% for d in detail %}
+    <tr>
+        <td colspan="3"><strong>{{ d.nama_menu }}</strong></td>
+    </tr>
+    <tr>
+        <td>{{ d.jumlah }}x</td>
+        <td></td>
+        <td class="text-right">Rp {{ d.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<hr>
+
+<table>
+    <tr>
+        <td><strong>TOTAL</strong></td>
+        <td class="text-right"><strong>Rp {{ transaksi.total_harga }}</strong></td>
+    </tr>
+    <tr>
+        <td>TUNAI</td>
+        <td class="text-right">Rp {{ transaksi.bayar }}</td>
+    </tr>
+    <tr>
+        <td>KEMBALI</td>
+        <td class="text-right">Rp {{ transaksi.kembalian }}</td>
+    </tr>
+</table>
+
+<hr>
+<div class="text-center">
+    <p>Terima Kasih<br>Atas Kunjungan Anda</p>
+</div>
+
+<div class="text-center no-print" style="margin-top: 20px;">
+    <button onclick="window.print()" style="padding: 5px; cursor: pointer;">Cetak Ulang</button>
+    <br><br>
+    <button onclick="window.close()" style="padding: 5px; cursor: pointer;">Tutup Halaman</button>
+</div>
+
+</body>
+</html>

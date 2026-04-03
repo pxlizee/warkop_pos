@@ -1,0 +1,111 @@
+/* --- PALET WARNA SOPAN & KALEM --- */
+:root {
+    --bg-body: #f4f7f6;       /* Putih keabu-abuan untuk background luar agar tidak silau */
+    --bg-card: #ffffff;       /* Putih bersih untuk area konten/kartu */
+    --biru-utama: #4a80bc;    /* Biru kalem (Soft Navy/Blue) */
+    --biru-hover: #3b6aa0;
+    --kuning-aksen: #f4d03f;  /* Kuning mustard/pastel yang hangat */
+    --kuning-hover: #d4b536;
+    --teks-utama: #333333;    /* Abu-abu sangat gelap (bukan hitam pekat) agar mata rileks */
+    --border-halus: #e0e0e0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--teks-utama);
+    margin: 0;
+    padding: 0;
+}
+
+/* --- NAVIGASI (HEADER) --- */
+.nav {
+    background-color: var(--biru-utama);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+.nav a:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+.btn-logout {
+    background-color: var(--kuning-aksen) !important;
+    color: var(--teks-utama) !important;
+    font-weight: bold;
+}
+.btn-logout:hover {
+    background-color: var(--kuning-hover) !important;
+}
+
+/* --- KOTAK KONTEN (CARD) --- */
+.container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+.card {
+    background-color: var(--bg-card);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    border: 1px solid var(--border-halus);
+}
+
+/* --- TOMBOL --- */
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s;
+}
+.btn-biru { background-color: var(--biru-utama); color: white; }
+.btn-biru:hover { background-color: var(--biru-hover); }
+.btn-kuning { background-color: var(--kuning-aksen); color: var(--teks-utama); }
+.btn-kuning:hover { background-color: var(--kuning-hover); }
+
+/* --- FORM & INPUT --- */
+input[type="text"], input[type="password"], input[type="number"], select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border: 1px solid var(--border-halus);
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--biru-utama);
+    box-shadow: 0 0 5px rgba(74, 128, 188, 0.3);
+}
+
+/* --- TABEL --- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-halus);
+}
+th {
+    background-color: #f0f4f8; /* Biru sangat pucat untuk header tabel */
+    color: var(--biru-utama);
+}
